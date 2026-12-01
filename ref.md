@@ -1,6 +1,6 @@
 # Reference
 
-**Version:** 1.1 · **Updated:** 10 Oct 2026 · **Owner:** Kaleb
+**Version:** 1.2 · **Updated:** 1 Dec 2026 · **Owner:** Lebbie
 
 ---
 
@@ -21,14 +21,14 @@ Bugs and weaknesses go somewhere actually private: a private repo's issues, or G
    - `LEBBIE.md`: ID card (modules, adopted version, approved exceptions, last audit). Always at the repo root; lists the paths of the other two.
    - `GEOMETRY.md`: the project's purpose, audience, direction and open questions (the "why")
    - `DECISIONS.md`: the project's own rules (the "what"). An existing decision log may serve as this file.
-3. **Which version is enforced.** A project follows the version on its ID card. The latest version is read only to detect changes; new rules apply to a project after Kaleb approves adopting them.
+3. **Which version is enforced.** A project follows the version on its ID card. The latest version is read only to detect changes; new rules apply to a project after the owner approves adopting them.
 4. **Snapshots.** Every published version is tagged in git (`v1.0`, `v1.1`…), so any version can be read exactly:
    - Latest: `https://raw.githubusercontent.com/kalebng/workshop/main/ref.md`
    - Specific: `https://raw.githubusercontent.com/kalebng/workshop/v1.0/ref.md`
    GitHub may serve a cached copy for a few minutes after an edit.
-5. **Priority.** Adopted rules override a project unless its ID card lists an exception approved by Kaleb (date and reason).
+5. **Priority.** Adopted rules override a project unless its ID card lists an exception approved by the owner (date and reason).
 6. **Project rules** for one project only live in that project's `DECISIONS.md`. Reference rules here by ID (e.g. `F-5`); never copy them.
-7. **Who changes this file.** Only Kaleb. Never merge pull requests from others. Claude reads `main` or a version tag only.
+7. **Who changes this file.** Only the owner. Never merge pull requests from others. Claude reads `main` or a version tag only.
 8. **Changing a rule.**
    - Wording fix or clarification (same behavior): edit in place, note it in the changelog, minor version bump.
    - Behavior change: mark the old rule `Replaced by X-Nb`, add the new rule, minor bump.
@@ -57,7 +57,7 @@ Bugs and weaknesses go somewhere actually private: a private repo's issues, or G
 ## FRAME — every project
 
 **F-1 · Ask before executing** · Active
-Claude proposes; Kaleb approves before anything is built or changed. Claude Code works on branches; Kaleb merges.
+Claude proposes; the owner approves before anything is built or changed. Claude Code works on branches; the owner merges.
 
 **F-2 · Secrets** · Active
 - Credentials live only in encrypted secret storage (Cloudflare Worker/Pages secrets, GitHub Actions secrets). Never in plaintext variables, `PUBLIC_`/client-exposed build variables, logs, or committed `.env` files.
@@ -106,7 +106,7 @@ Cloudflare settings record (domain-wide). Use the dashboard's actual labels. F-7
 After a change that can affect crawler access (crawler rules, redirects, hosting), run a live URL test in Google Search Console and Bing Webmaster Tools on representative pages. This verifies Google and Bing fetching only; it is not proof for other crawlers, every URL, or indexing.
 
 **F-9 · Project files and Claude block** · Active
-Every project repo has `LEBBIE.md`, `GEOMETRY.md` and `DECISIONS.md` (from `templates/`), and the Lebbie block in its `CLAUDE.md` (from `templates/CLAUDE-block.md`). `LEBBIE.md` stays at the repo root and lists the paths of the other project files, which may live anywhere in the repo (e.g. `docs/`). Work that contradicts the project's GEOMETRY is proposed to Kaleb first, like any rule change.
+Every project repo has `LEBBIE.md`, `GEOMETRY.md` and `DECISIONS.md` (from `templates/`), and the Lebbie block in its `CLAUDE.md` (from `templates/CLAUDE-block.md`). `LEBBIE.md` stays at the repo root and lists the paths of the other project files, which may live anywhere in the repo (e.g. `docs/`). Work that contradicts the project's GEOMETRY is proposed to the owner first, like any rule change.
 
 **F-10 · No competing copies** · Active
 Platform hostnames (`*.workers.dev`, `*.pages.dev`), preview deployments and any other alternate host either redirect to the real address, are disabled, or are not indexable.
@@ -192,13 +192,13 @@ A place has one **category** (what it is, e.g. minimart, café, beach) and any n
 - LIGHTS: unique title, description, canonical and share-preview tags on every page; sitemap present with content-based `lastmod`.
 - HEADUNIT: no duplicate slugs or broken references; no ratings, reviews, hours or prices in place-page structured data.
 
-**After each release, and monthly (automated smoke test, alerts Kaleb when results change from the last run):**
+**After each release, and monthly (automated smoke test, alerts the owner when results change from the last run):**
 - Record the full response chain for `http://`, `www`, trailing-slash and an unknown address.
 - Record responses when requesting as F-5 and F-6 crawler names.
 
 These requests imitate crawler names from an ordinary server. They show changes in redirects and Cloudflare rules, not how genuine verified crawlers are treated. Real Google/Bing access is spot-checked under F-8.
 
-**Yearly (January):** Kaleb reviews every Active rule.
+**Yearly (January):** The owner reviews every Active rule.
 
 ---
 
@@ -206,5 +206,6 @@ These requests imitate crawler names from an ordinary server. They show changes 
 
 | Version | Date | Change |
 |---|---|---|
+| 1.2 | 1 Dec 2026 | Wording only (header, How this works 3, 5, 7, F-1, F-9, Guardrails): personal name replaced with "the owner"; same behavior. Same wording change in `templates/`. Nothing existing breaks. Merged by Claude, approved by Lebbie (PR #2). |
 | 1.1 | 10 Oct 2026 | Clarification (F-9, How this works): `LEBBIE.md` stays at the root and lists paths of the other project files; an existing decision log may serve as `DECISIONS.md`. Added `prompts/ONBOARD.md`. Nothing existing breaks. |
 | 1.0 | 10 Oct 2026 | Created from the lebbie.cc discoverability review (9 Oct 2026); revised after an independent audit before first publication. FRAME, LIGHTS, HEADUNIT Active; DRIVETRAIN Draft. |

@@ -1,10 +1,10 @@
 # GEOMETRY.md — [project name]
 
 > The "why" of this project: purpose, audience, direction and open questions.
-> Rules live in DECISIONS.md and the reference. Change only with Kaleb's approval.
+> Rules live in DECISIONS.md and the reference. Change only with the owner's approval.
 
-**Statuses:** `Confirmed` (Kaleb decided) · `Proposed` (suggested, not approved) · `Pending` (parked, no work yet) · `Open` (needs investigation)
-Never upgrade a status without Kaleb's approval.
+**Statuses:** `Confirmed` (the owner decided) · `Proposed` (suggested, not approved) · `Pending` (parked, no work yet) · `Open` (needs investigation)
+Never upgrade a status without the owner's approval.
 
 **Last updated:** [date]
 

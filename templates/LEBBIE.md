@@ -10,7 +10,7 @@
 | **Modules** | FRAME, [others] |
 | **Last audit** | [date or —] |
 
-## Exceptions (approved by Kaleb)
+## Exceptions (approved by the owner)
 
 | Rule | Exception | Reason | Approved on |
 |---|---|---|---|
