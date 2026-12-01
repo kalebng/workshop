@@ -206,6 +206,6 @@ These requests imitate crawler names from an ordinary server. They show changes 
 
 | Version | Date | Change |
 |---|---|---|
-| 1.2 | 1 Dec 2026 | Wording only (header, How this works 3, 5, 7, F-1, F-9, Guardrails): personal name replaced with "the owner"; same behavior. Same wording change in `templates/`. Nothing existing breaks. |
+| 1.2 | 1 Dec 2026 | Wording only (header, How this works 3, 5, 7, F-1, F-9, Guardrails): personal name replaced with "the owner"; same behavior. Same wording change in `templates/`. Nothing existing breaks. Merged by Claude, approved by Lebbie (PR #2). |
 | 1.1 | 10 Oct 2026 | Clarification (F-9, How this works): `LEBBIE.md` stays at the root and lists paths of the other project files; an existing decision log may serve as `DECISIONS.md`. Added `prompts/ONBOARD.md`. Nothing existing breaks. |
 | 1.0 | 10 Oct 2026 | Created from the lebbie.cc discoverability review (9 Oct 2026); revised after an independent audit before first publication. FRAME, LIGHTS, HEADUNIT Active; DRIVETRAIN Draft. |
